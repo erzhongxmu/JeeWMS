@@ -217,17 +217,22 @@ public class MdBinController extends BaseController {
             j.setObj(0);
             String tsql = "select * "
                     + "  from wv_bin_all ws  where 1 = 1 ";
+            java.util.List<Object> params = new java.util.ArrayList<Object>();
             if (!StringUtil.isEmpty(req.getParameter("binstore"))) {
-                tsql = tsql + " and ws.bin_store like  '%" + req.getParameter("binstore") + "%' ";
+                tsql = tsql + " and ws.bin_store like  ? ";
+                params.add("%" + req.getParameter("binstore") + "%");
             }
             if (!StringUtil.isEmpty(req.getParameter("binid"))) {
-                tsql = tsql + "   and ws.binid like  '%" + req.getParameter("binid") + "%' ";
+                tsql = tsql + "   and ws.binid like  ? ";
+                params.add("%" + req.getParameter("binid") + "%");
             }
             if (!StringUtil.isEmpty(req.getParameter("des"))) {
-                tsql = tsql + "  and  ws.des like  '%" + req.getParameter("des") + "%' ";
+                tsql = tsql + "  and  ws.des like  ? ";
+                params.add("%" + req.getParameter("des") + "%");
             }
             if (!StringUtil.isEmpty(req.getParameter("cengshu"))) {
-                tsql = tsql + "  and  ws.znode like  '%" + req.getParameter("cengshu") + "%' ";
+                tsql = tsql + "  and  ws.znode like  ? ";
+                params.add("%" + req.getParameter("cengshu") + "%");
             }
 
             String hangshu = req.getParameter("hangshu");
@@ -235,7 +240,7 @@ public class MdBinController extends BaseController {
 
             System.out.print(tsql);
             List<Map<String, Object>> resultt = systemService
-                    .findForJdbc(tsql);
+                    .findForJdbc(tsql, params.toArray());
             JSONArray result = new JSONArray();
             if (resultt != null && resultt.size() > 0) {
                 for (int i = 0; i < resultt.size(); i++) {
@@ -312,15 +317,18 @@ public class MdBinController extends BaseController {
             j.setObj(0);
             String tsql = "select * "
                     + "  from wv_bin_all ws  where 1 = 1 ";
+            java.util.List<Object> params = new java.util.ArrayList<Object>();
             if (!StringUtil.isEmpty(req.getParameter("binstore"))) {
-                tsql = tsql + " and ws.bin_store like  '%" + req.getParameter("binstore") + "%' ";
+                tsql = tsql + " and ws.bin_store like  ? ";
+                params.add("%" + req.getParameter("binstore") + "%");
             }
             if (!StringUtil.isEmpty(req.getParameter("cengshu"))) {
-                tsql = tsql + "  and  ws.znode like  '%" + req.getParameter("cengshu") + "%' ";
+                tsql = tsql + "  and  ws.znode like  ? ";
+                params.add("%" + req.getParameter("cengshu") + "%");
             }
             System.out.print(tsql);
             List<Map<String, Object>> resultt = systemService
-                    .findForJdbc(tsql);
+                    .findForJdbc(tsql, params.toArray());
             JSONArray result = new JSONArray();
             if (resultt != null && resultt.size() > 0) {
                 for (int i = 0; i < resultt.size(); i++) {
